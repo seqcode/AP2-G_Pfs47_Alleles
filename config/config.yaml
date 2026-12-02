@@ -1,0 +1,38 @@
+# Default settings for the AP2-G / Pfs47 pipeline.
+#
+# The Snakefile always loads this file. To change settings without editing it,
+# put only the keys you want to change in another YAML file and pass it with
+#     snakemake --configfile my_settings.yaml ...
+# or  sbatch run_snakemake.sh my_settings.yaml
+# (later files win). config/local.yaml is gitignored and is a good place for
+# your own paths and Slurm account.
+#
+# Relative paths are resolved against the directory that holds the Snakefile.
+
+# --- inputs ----------------------------------------------------------------
+# Two columns, no header: country, ENA run accession.
+samples_csv: sampled_malaria_genomes.csv
+
+pfs47_fasta: data/Pfs47_locus.fasta
+ap2g_fasta: data/Dd2_ritwik.fasta
+
+# --- outputs ---------------------------------------------------------------
+# Small result files: VCFs, per-sample AP2-G summaries, Pfs47 calls.
+out_dir: outs
+
+# Big intermediate files: downloaded FASTQs (~1-2 GB per sample), BAMs and
+# Picard metrics. FASTQs and BAMs are deleted once they have been used.
+# For large runs on a cluster, point this at scratch space.
+download_dir: work
+
+# --- execution (read by run_snakemake.sh only, not by the Snakefile) -------
+download_slots: 25   # max simultaneous ENA downloads
+jobs: 75             # max Slurm jobs at once
+retries: 3
+latency_wait: 15
+# Where Snakemake builds the per-rule conda envs. A shared path avoids
+# rebuilding them for every copy of the project.
+conda_prefix: .snakemake/conda
+# Added to every per-rule sbatch call when not empty.
+slurm_account: ""
+slurm_partition: ""

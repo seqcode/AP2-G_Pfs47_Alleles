@@ -1,0 +1,8 @@
+# Env for rule variant_calling_pfs47 (bcftools mpileup | bcftools call).
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bcftools=1.16
+  - samtools=1.16.1

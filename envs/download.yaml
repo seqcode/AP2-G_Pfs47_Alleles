@@ -1,0 +1,8 @@
+# Env for rule download_fastq: ENA query + FTP download + md5 verification.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - wget=1.21
+  - coreutils   # md5sum, cut, tail, basename

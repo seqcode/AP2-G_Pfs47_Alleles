@@ -1,0 +1,5 @@
+# Settings for the 2-sample test (overrides config/config.yaml).
+#     snakemake --use-conda --cores 2 --configfile test/config.yaml
+# Results go to test_outs/ so they never mix with a real run in outs/.
+samples_csv: test/test_samples.csv
+out_dir: test_outs

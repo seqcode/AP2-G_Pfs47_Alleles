@@ -1,0 +1,17 @@
+# Env that runs Snakemake itself (the per-rule tools come from the other files
+# in envs/, which Snakemake installs on its own with --use-conda).
+#     conda env create -f envs/snakemake.yaml
+#     conda activate ap2g-snakemake
+# The workflow was developed with Snakemake 7.21 (run_snakemake.sh uses the
+# Snakemake 7 --cluster option, which Snakemake 8 removed).
+name: ap2g-snakemake
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.10
+  - snakemake-minimal=7.21.0
+  - mamba<2      # Snakemake 7 builds the rule envs with mamba; mamba 2 is not supported
+  - pulp<2.8     # pulp 2.8+ breaks Snakemake 7's scheduler
+  - pyyaml

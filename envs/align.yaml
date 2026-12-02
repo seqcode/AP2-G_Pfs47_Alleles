@@ -1,0 +1,14 @@
+# Env for the alignment / BAM-handling rules: align_*, mark_duplicates_*,
+# depth_ap2g, filter_mismatches.
+#
+# picard from bioconda replaces both the hard-coded picard.jar and
+# `module load picard/2.26.2`; it ships its own JDK and a `picard` wrapper
+# script, so no `java -jar` is needed.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - bwa=0.7.17
+  - samtools=1.16.1
+  - picard=2.26.2

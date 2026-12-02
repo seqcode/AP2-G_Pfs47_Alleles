@@ -1,0 +1,18 @@
+# Env for the Jupyter notebooks (plots and downstream analysis).
+#     conda env create -f envs/notebooks.yaml
+#     conda activate ap2g-notebooks
+#     jupyter lab
+name: ap2g-notebooks
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pandas=1.5
+  - numpy=1.23
+  - matplotlib=3.6
+  - seaborn=0.12
+  - cartopy
+  - jupyterlab
+  - ipykernel

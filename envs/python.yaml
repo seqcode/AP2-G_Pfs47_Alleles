@@ -1,0 +1,12 @@
+# Env for the python analysis rules: genotype_ap2g (genotype_sample.py) and
+# categorize_pfs47 (categorize_pfs47_alleles.py). Versions pinned to what the
+# `jupy` env provided so results stay identical to earlier runs.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pysam=0.20.0
+  - pandas=1.5.2
+  - numpy=1.23.5

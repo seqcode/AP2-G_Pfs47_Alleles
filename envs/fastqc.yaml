@@ -1,0 +1,7 @@
+# Env for the optional rule fastqc.
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - fastqc=0.11.9
